@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Réseau Social</title>
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .carte {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        textarea {
+            width: 90%;
+            height: 60px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        .post {
+            background-color: white;
+            width: 300px;
+            margin: 10px auto;
+            padding: 10px;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="carte">
+        <h2>Mon profil 😎</h2>
+
+        <textarea id="message" placeholder="Écris quelque chose..."></textarea><br>
+
+        <button onclick="publier()">Publier</button>
+    </div>
+
+    <div id="mur"></div>
+
+    <script>
+
+        // Charger les messages au démarrage
+        window.onload = function() {
+            let data = localStorage.getItem("posts");
+            if(data) {
+                document.getElementById("mur").innerHTML = data;
+            }
+        }
+
+        function publier() {
+            let texte = document.getElementById("message").value;
+
+            if(texte === "") {
+                alert("Écris un message !");
+            } else {
+
+                let nouveauPost = document.createElement("div");
+                nouveauPost.className = "post";
+
+                let contenu = document.createElement("p");
+                contenu.innerText = texte;
+
+                let boutonSupprimer = document.createElement("button");
+                boutonSupprimer.innerText = "🗑 Supprimer";
+
+                boutonSupprimer.onclick = function() {
+                    nouveauPost.remove();
+                    sauvegarder();
+                };
+
+                nouveauPost.appendChild(contenu);
+                nouveauPost.appendChild(boutonSupprimer);
+
+                document.getElementById("mur").appendChild(nouveauPost);
+
+                document.getElementById("message").value = "";
+
+                sauvegarder();
+            }
+        }
+
+        function sauvegarder() {
+            let contenu = document.getElementById("mur").innerHTML;
+            localStorage.setItem("posts", contenu);
+        }
+
+    </script>
+
+</body>
+</html>
